@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>movie list UI</title>
+    <title>Mars Movie</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * {
@@ -140,6 +140,11 @@
             transition: transform 0.3s ease;
         }
 
+        a.card {
+            text-decoration: none;
+            cursor: pointer;
+        }
+
         .card:hover {
             transform: translateY(-8px);
         }
@@ -241,6 +246,32 @@
         .nav-btn.disabled {
             color: #aaa;
         }
+        /* Mobile Design */
+        @media (max-width: 700px) {
+            body { padding: 12px; }
+            .main-container { padding: 22px 18px; border-radius: 22px; min-width: 0; }
+
+            header { flex-wrap: wrap; gap: 16px; margin-bottom: 10px; }
+            .logo .disney { font-size: 24px; }
+            .logo .subtitle { font-size: 18px; }
+            .search-bar { order: 3; width: 100%; padding: 12px 18px; }
+            .search-bar input { font-size: 16px; } /* iPhone par auto-zoom rokne ke liye */
+
+            .cards-wrapper {
+                gap: 16px;
+                margin-top: 0;
+                margin-bottom: 16px;
+                padding-top: 95px;
+                scroll-snap-type: x mandatory;
+            }
+            .card { min-width: 82%; height: 230px; padding: 20px; scroll-snap-align: center; }
+            .card-blue { height: 230px; }
+            .card img { height: 200px; max-width: 90%; top: -85px; }
+
+            footer { flex-direction: column; gap: 14px; }
+            .nav-controls { width: 100%; justify-content: space-between; }
+            .nav-btn { padding: 10px 4px; }
+        }
     </style>
 </head>
 <body>
@@ -249,8 +280,8 @@
         <!-- Header -->
         <header>
             <div class="logo">
-                <span class="movie">Movie</span>
-                <span class="list">List</span>
+                <span class="disney">Mars</span>
+                <span class="subtitle">Movie</span>
             </div>
 
             <div class="search-bar">
@@ -273,33 +304,37 @@
         <!-- Characters Cards -->
         <div class="cards-wrapper" id="slider">
             <!-- Card 1 -->
-            <div class="card card-red">
+            <!-- Rosetta: href me apna link daalein -->
+            <a class="card card-red" href="https://filesetu.blogspot.com/2026/12/avengers-doomsday-2026.html" target="_blank" rel="noopener noreferrer">
                 <!-- अपनी ट्रांसपेरेंट PNG इमेज का लिंक यहाँ लगाएं -->
-                <img src="Akasam Lo Okka Tara.jfif" alt="Akasam Lo Okka Tara">
-                <h2>Akasam Lo Okka Tara</h2>
-                <p>MOVIE <span>HINDI</span></p>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="card card-blue">
-                <img src="DOOM.jfif" alt="DOOMSDAY">
+                <img src=".DOOM.jfif" alt="DOOMSDAY">
                 <h2>DOOMSDAY</h2>
                 <p>MOVIE <span>HINDI</span></p>
-            </div>
+            </a>
+
+            <!-- Card 2 -->
+            <!-- Sadness: href me apna link daalein -->
+            <a class="card card-blue" href="https://filesetu.blogspot.com/2026/12/aakasamlo-oka-tara-2026.html" target="_blank" rel="noopener noreferrer">
+                <img src="Akasam Lo Okka Tara.jfif" alt="Akasam Lo Okka Tara">
+                <h2>Akasam Lo Okka Tara</h2>
+                <p>Movie <span>HINDI</span></p>
+            </a>
 
             <!-- Card 3 -->
-            <div class="card card-green">
+            <!-- Disgust: href me apna link daalein -->
+            <a class="card card-green" href="https://example.com/disgust" target="_blank" rel="noopener noreferrer">
                 <img src="https://placeholder.com" alt="Disgust">
                 <h2>Disgust</h2>
                 <p>Movie <span>Inside Out</span></p>
-            </div>
+            </a>
 
             <!-- Card 4 -->
-            <div class="card card-navy">
+            <!-- Judy: href me apna link daalein -->
+            <a class="card card-navy" href="https://example.com/judy" target="_blank" rel="noopener noreferrer">
                 <img src="https://placeholder.com" alt="Judy">
                 <h2>Judy</h2>
                 <p>Movie <span>Zootopia</span></p>
-            </div>
+            </a>
         </div>
 
         <!-- Footer -->
