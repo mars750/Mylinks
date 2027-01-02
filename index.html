@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mars Movie</title>
+    <title>FileSetu</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * {
@@ -44,7 +44,7 @@
 
         .logo {
             display: flex;
-            align-items: baseline;
+            align-items: center;
             gap: 10px;
         }
 
@@ -60,6 +60,9 @@
             font-weight: 500;
             color: #222;
         }
+
+        .logo img { width: 44px; height: 44px; }
+        .logo .disney b { color: #1e88e5; }
 
         /* Search Bar */
         .search-bar {
@@ -257,20 +260,24 @@
             .search-bar { order: 3; width: 100%; padding: 12px 18px; }
             .search-bar input { font-size: 16px; } /* iPhone par auto-zoom rokne ke liye */
 
+            /* 2 x 2 grid: chaaron card ek saath */
             .cards-wrapper {
-                gap: 16px;
-                margin-top: 0;
-                margin-bottom: 16px;
-                padding-top: 95px;
-                scroll-snap-type: x mandatory;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: 14px;
+                row-gap: 55px;
+                margin: 0 0 18px;
+                padding: 55px 0 8px;
+                overflow: visible;
             }
-            .card { min-width: 82%; height: 230px; padding: 20px; scroll-snap-align: center; }
-            .card-blue { height: 230px; }
-            .card img { height: 200px; max-width: 90%; top: -85px; }
+            .card { min-width: 0; height: 150px; padding: 14px; border-radius: 18px; }
+            .card-blue { height: 150px; }
+            .card h2 { font-size: 18px; }
+            .card p { font-size: 11px; }
+            .card img { height: 130px; max-width: 90%; top: -50px; }
 
             footer { flex-direction: column; gap: 14px; }
-            .nav-controls { width: 100%; justify-content: space-between; }
-            .nav-btn { padding: 10px 4px; }
+            .nav-controls { display: none; } /* scroll nahi, to Prev/Next ki zarurat nahi */
         }
     </style>
 </head>
@@ -280,8 +287,8 @@
         <!-- Header -->
         <header>
             <div class="logo">
-                <span class="disney">Mars</span>
-                <span class="subtitle">Movie</span>
+                <img src="data:image/jpeg;base64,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" alt="FileSetu logo">
+                <span class="disney">File<b>Setu</b></span>
             </div>
 
             <div class="search-bar">
@@ -289,7 +296,7 @@
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-                <input type="text" placeholder="Search characters...">
+                <input type="text" placeholder="Search movies...">
             </div>
 
             <div class="menu-btn">
@@ -304,36 +311,36 @@
         <!-- Characters Cards -->
         <div class="cards-wrapper" id="slider">
             <!-- Card 1 -->
-            <!-- Rosetta: href me apna link daalein -->
+            <!-- href me apna link daalein -->
             <a class="card card-red" href="https://filesetu.blogspot.com/" target="_blank" rel="noopener noreferrer">
                 <!-- अपनी ट्रांसपेरेंट PNG इमेज का लिंक यहाँ लगाएं -->
-                <img src="FILE SETU.jpg" alt="FILESETU">
-                <h2>FILESETU</h2>
-                <p>HINDI <span>MOVIE</span></p>
+                <img src="mFILE SETU.jpg" alt="" onerror="this.remove()">
+                <h2>FILE SETU</h2>
+                <p>WEBSITE <span>HD</span></p>
             </a>
 
             <!-- Card 2 -->
-            <!-- Sadness: href me apna link daalein -->
-            <a class="card card-blue" href="https://telegram.me/japstrem" target="_blank" rel="noopener noreferrer">
-                <img src="Hikaru Nagi.png" alt="JAPNESE VIDEO">
-                <h2>JAPNESE VIDEO</h2>
-                <p>DOWNLODE  <span>PLAY </span></p>
+            <!-- href me apna link daalein -->
+            <a class="card card-blue" href="https://t.me/japstrem" target="_blank" rel="noopener noreferrer">
+                <img src="" alt="" onerror="this.remove()">
+                <h2>JAPSTREM 2</h2>
+                <p>ADULT VIDEOS <span>HD</span></p>
             </a>
 
             <!-- Card 3 -->
-            <!-- Disgust: href me apna link daalein -->
+            <!-- href me apna link daalein -->
             <a class="card card-green" href="https://t.me/+yiC_z8aOBII2NmRl" target="_blank" rel="noopener noreferrer">
-                <img src="ullu webseries.jfif" alt="ULLU WEBSERIES">
-                <h2>ULLU WEBSERIES</h2>
+                <img src="ullu webseries.jfif" alt="" onerror="this.remove()">
+                <h2>WEB SERIES 3</h2>
                 <p>HINDI <span>HD</span></p>
             </a>
 
             <!-- Card 4 -->
-            <!-- Judy: href me apna link daalein -->
-            <a class="card card-navy" href="https://example.com/judy" target="_blank" rel="noopener noreferrer">
-                <img src="https://placeholder.com" alt="Judy">
-                <h2>Judy</h2>
-                <p>MOVIE <span>Zootopia</span></p>
+            <!-- href me apna link daalein -->
+            <a class="card card-navy" href="https://t.me/+rWGGCtNAiJg5ODI1" target="_blank" rel="noopener noreferrer">
+                <img src="movie-4.png" alt="" onerror="this.remove()">
+                <h2>HI ANIME 4</h2>
+                <p>HENTAI HINDI <span>HD</span></p>
             </a>
         </div>
 
